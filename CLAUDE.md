@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Current version: **GCClassic 14.8.0** (`project()` in `CMakeLists.txt`; the CMake project name is `geos-chem-classic`).
+Current version: **GCClassic 14.8.1** (`project()` in `CMakeLists.txt`; the CMake project name is `geos-chem-classic`).
 
 ## Before making changes
 
@@ -84,9 +84,9 @@ git submodule update --init --recursive
 Checking out a specific released version:
 
 ```console
-git checkout tags/14.8.0
-git branch version_14.8.0
-git checkout version_14.8.0
+git checkout tags/14.8.1
+git branch version_14.8.1
+git checkout version_14.8.1
 git submodule update --init --recursive
 ```
 
@@ -126,7 +126,7 @@ All switches are declared with `set(... CACHE ...)` — **this repo uses no `opt
 | `APM` | `OFF` | APM aerosol microphysics (fully wired: own subdirectory, library and compile definition) |
 | `RRTMG` | `OFF` | RRTMG radiative transfer — builds the `GeosRad` target. Note the directory is `GeosRad`; there is no `GeosRad` switch |
 | `GTMM` | `OFF` | Mercury land model. Marked in-source as a **deprecated option that "needs updating"** |
-| `HCOSA` | `OFF` | Builds the HEMCO-standalone executable |
+| `HCOSA` | `OFF` | Meant to build the HEMCO-standalone executable, but **inert** in GCClassic: it is declared and printed and nothing else reads it. HEMCO only adds `hemco_standalone` when `HEMCO_EXTERNAL_CONFIG` is false, and the top-level `CMakeLists.txt` sets it `TRUE`. The docs and `summarize_build` still present it as working |
 | `KPPSA` | `OFF` | Builds the KPP-Standalone box model (`kpp_standalone`). Only meaningful under `MECH=fullchem` or `custom` |
 | `LUO_WETDEP` | `OFF` | Luo et al. (2020) wet deposition scheme |
 | `FASTJX` | `OFF` | Legacy Fast-JX photolysis. Validated: `FATAL_ERROR` unless `MECH=Hg` |
@@ -140,12 +140,13 @@ Validation traps worth knowing:
 - **`MECH` is not validated.** The four-value list is passed to `gc_pretty_print(... OPTIONS ...)`, which only formats a log line — it performs no comparison and raises no error. So `-DMECH=bogus` configures successfully, adds no `KPP` subdirectory, and then fails at **link** time with `-lKPP not found` rather than with a clear message.
 - **`TOMAS_BINS` is only coarsely validated.** The checks reject `NA`-with-`TOMAS=ON` and non-`NA`-with-`TOMAS=OFF`, but `-DTOMAS=y -DTOMAS_BINS=30` passes both and then sets neither `TOMAS15` nor `TOMAS40` — a silently broken build. The checks also use `MATCHES` (regex) rather than `STREQUAL`.
 - **`INSTALLCOPY` is never declared.** It is consumed by the build and even recommended to users in a warning message, but exists only as an implicit cache entry created by `-DINSTALLCOPY=...` on the command line. It will not appear in `ccmake`/`cmake-gui`.
+- **`kpp_standalone` is installed regardless of `KPPSA`.** The install loop in `src/CMakeLists.txt` runs `install(TARGETS ${KPPSA_FILE_NAME} ...)` whenever `MECH` is `fullchem` or `custom`, without checking `KPPSA`. The target only exists inside `if(${KPPSA})`, but `KPPSA_FILE_NAME` is a cache variable, so reconfiguring an existing build directory from `-DKPPSA=y` to `-DKPPSA=n` leaves the install pointing at a target that no longer exists (inferred from the code, not reproduced). Fresh `KPPSA=OFF` builds are fine.
 
 `CMakeScripts/summarize_build` (bash, no extension) scrapes `CMakeCache.txt` and is the most reliable inventory of what a given build actually enabled; it is installed into each run directory's `build_info/`. It reports `MECH`, `USE_REAL8`, `SANITIZE`, `TOMAS`, `TOMAS_BINS`, `APM`, `RRTMG`, `GTMM`, `HCOSA`, `LUO_WETDEP`, `FASTJX`, `JACOBIAN` — but not `OMP`, `KPPSA`, or the build type.
 
 ### Compilers
 
-Intel and GNU only: `set(GEOSChem_SUPPORTED_COMPILER_IDS "Intel" "GNU")` in the top-level `CMakeLists.txt`, with a hard `FATAL_ERROR` otherwise. The flag variables are `GEOSChem_Fortran_FLAGS_{Intel,GNU}` (plus `_RELEASE_`/`_RELWITHDEBINFO_`/`_DEBUG_` variants), all user-overridable cache strings. The superproject's check fires before `add_subdirectory(src)`, so it is the one you will hit; every submodule carries an equivalent guard.
+Intel and GNU only: `set(GEOSChem_SUPPORTED_COMPILER_IDS "Intel" "GNU")` in the top-level `CMakeLists.txt`, with a hard `FATAL_ERROR` otherwise. The flag variables are `GEOSChem_Fortran_FLAGS_{Intel,GNU}` (plus `_RELEASE_`/`_RELWITHDEBINFO_`/`_DEBUG_` variants), all user-overridable cache strings. The superproject's check fires before `add_subdirectory(src)`, so it is the one you will hit. HEMCO, Cloud-J and HETP each carry an equivalent unconditional guard; GEOS-Chem's own copy sits inside its `if(MAPL3)`/`if(MODEL_GCHP)` branch and never runs in a GCClassic build.
 
 `IntelLLVM` (`ifx`) is **not** in the supported list and appears nowhere in any CMake file, so `ifx` fails configuration outright — worth knowing now that classic `ifort` is deprecated.
 
@@ -190,9 +191,11 @@ cd test/integration/GCClassic
 
 Docs source is `docs/source/` (Sphinx/ReadTheDocs, published at https://geos-chem.readthedocs.io), organized into `getting-started/`, `gcclassic-user-guide/`, `supplemental-guides/`, `help-and-reference/`, plus `_static/` and the `geos-chem-shared-docs/` submodule. Shared content (build-system guides, conventions common to GCClassic/GCHP) comes from that submodule.
 
-**The docs cannot build without submodule init.** `docs/source/conf.py` resolves its bibliography, static path, favicon and logo from inside `docs/source/geos-chem-shared-docs`, and `index.rst` toctrees ~40 pages from it. Run `git submodule update --init --recursive` first. Dependencies are pinned twice and must be kept in step: `docs/requirements.txt` (pip; what ReadTheDocs installs, per `.readthedocs.yaml`) and `docs/read_the_docs_environment.yml` (conda). `conf.py` carries `release = '14.8.0'`, which is why it is in the version-bump script.
+**The docs cannot build without submodule init.** `docs/source/conf.py` resolves its bibliography, static path, favicon and logo from inside `docs/source/geos-chem-shared-docs`, and `index.rst` toctrees ~40 pages from it. Run `git submodule update --init --recursive` first. Dependencies are pinned twice and must be kept in step: `docs/requirements.txt` (pip; what ReadTheDocs installs, per `.readthedocs.yaml`) and `docs/read_the_docs_environment.yml` (conda). `conf.py` carries `release = '14.8.1'`, which is why it is in the version-bump script.
 
 Note that a doc page listed in this repo's `CHANGELOG.md` may actually live in the shared-docs submodule rather than here — the 14.8.0 "Customize emissions with HEMCO" page, for example, arrived via the submodule-pointer bump, and GCClassic owns only its toctree entry.
+
+**For 14.8.1, `docs/source/geos-chem-shared-docs` is deliberately pinned at `f0a04b1`.** Shared-docs `main` already carries 14.9.0 text (LUO_WETDEP becoming the default), so do not bump the pointer on a 14.8.x branch. Likewise the GCClassic `docs/dev` branch can pick up next-version text: before merging `docs/dev` into a `release/*` branch, check build-option defaults in `compile-cmake.rst`/`compile-info.rst` against `CMakeScripts/GC-ConfigureClassic.cmake`, and check that every `:ref:` resolves at the pinned shared-docs commit.
 
 ## Versioning and changes
 

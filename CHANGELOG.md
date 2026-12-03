@@ -11,6 +11,8 @@ Changelog](https://keepachangelog.com/en/1.0.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased] - TBD
+
+## [14.8.1] - 2026-12-03
 ### Added
 - Added  `.gitattributes`, `GOVERNANCE.md`, `SECURITY.md`, and `CITATION.cff` files for GitHub
 - Added `CLAUDE.md`, which gives guidance to Claude Code AI
@@ -18,15 +20,19 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Added `.github/dependabot.yml` to open monthly version-update PRs for GitHub Actions against `main`
 
 ### Changed
-- Updated `.release/changeVersionNumbers.sh` to only update the version number and date in `CITATION.cff` and to only update changelog files in the GCClassic repo
+- Updated `.release/changeVersionNumbers.sh` to update version number and date in `CMakeLists.txt`, `CHANGELOG.md`, `CITATION.cff`, `docs/source/conf.py` only in this repo
 - Updated `.release/changeVersionNumbers.sh` to exit with an error if the `CITATION.cff` edits did not land
 - Renormalized `docs/make.bat` to LF in the repository (still checked out with CRLF, per `.gitattributes`)
 - Added read-only `permissions` blocks to the `gcclassic-compile-tests.yml` and `cloud-benchmarking-workflow.yml` GitHub Actions
 - Pinned `gcclassic-compile-tests.yml` to `ubuntu-24.04`, removed GCC 10 and 11 from the build matrix, and set `fail-fast: false`
+- Updated GEOS-Chem submodule to 14.8.1
+- Updated HEMCO submodule to 3.13.1
+- Updated Cloud-J submodule to 35b5425
+- Updated geos-chem-shared-docs submodule to f0a04b1
 
 ### Fixed
-- Fixed stale version number and release date in `CITATION.cff` (now 14.8.0)
 - Fixed the submodule changelog paths listed at the top of `CHANGELOG.md` (`src/GEOS-Chem` was listed as `src/geos-chem`) and added the missing `src/HETP/CHANGELOG.md`
+- Fixed `src/CMakeLists.txt` so that the KPP-Standalone executable is only installed when `KPPSA` is on
 
 ## [14.8.0] - 2026-09-15
 ### Added
