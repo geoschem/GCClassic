@@ -143,13 +143,12 @@ object (:file:`.o`), library (:file:`.a`), module (:file:`.mod`)
 files, as well as the previously-built executable file from the
 GEOS-Chem source code folder.
 
-All of the files created by Cmake during the configuration and
-compilation stages are placed in the :file:`build/` folder in your run
-directory (or in the location that you have specified with the
-:envvar:`-DRUNDIR=/path/to/run/dir` option.).  Therefore, if you
-wish to build the :program:`GEOS-Chem Classic` executable from
-scratch, all you have to do is to remove all of the files from the
-build folder.  It's as simple as that!
+All of the files created by CMake during the configuration and
+compilation stages are placed in the folder where you ran
+:program:`cmake` (usually the :file:`build/` folder in your run
+directory). Therefore, if you wish to build the :program:`GEOS-Chem
+Classic` executable from scratch, all you have to do is to remove all
+of the files from the build folder.  It's as simple as that!
 
 You can also create a new build folder with this command:
 
