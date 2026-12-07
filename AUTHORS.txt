@@ -1,5 +1,5 @@
 List of Developers for GEOS-Chem, HEMCO, and Related Software
-(12 Aug 2026)
+(02 Dec 2026)
 ===============================================================================
 
 ADAMS, Peter
@@ -99,6 +99,7 @@ FORD, Bonne
 FRANCIS, Timmy
 FREESE, Lyssa
 FRIEDMAN, Carey
+FRIEDMAN, Scott
 FRITZ, Thibaud
 FU, Tzung-May
 FU, Joshua
@@ -288,6 +289,7 @@ SEBASTIANELLI, Paolo
 SELIN, Noelle
 SEYMOUR, Michael
 SHAH, Viral
+SHAN, Min
 SHAO, Jingyuan
 SHEN, Lu
 SHERWEN, Tomas
@@ -369,6 +371,7 @@ WHALEY, Cynthia
 WIEDINMYER, Christine
 WILD, Oliver
 WOHLTMANN, Ingo
+WU, Longtao
 WU, Shiliang
 XIAO, Yaping
 XU, Junwei
@@ -402,4 +405,5 @@ ZHU, Lei
 ZHU, Liye
 ZHUANG, Jiawei
 ZHUANG, Quanlai
+ZHUGE, Bill
 ZOOGMAN, Peter
