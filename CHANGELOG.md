@@ -1,13 +1,38 @@
 # Changelog
 
 This file documents all notable changes to the GEOS-Chem Classic wrapper repository since version 13.4.1. See also CHANGELOG files for individual submodules:
-- src/geos-chem/CHANGELOG.md
+- src/GEOS-Chem/CHANGELOG.md
 - src/HEMCO/CHANGELOG.md
 - src/Cloud-J/CHANGELOG.md
+- src/HETP/CHANGELOG.md
 
 The format is based on [Keep a
 Changelog](https://keepachangelog.com/en/1.0.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased] - TBD
+
+## [14.8.1] - 2026-12-03
+### Added
+- Added  `.gitattributes`, `GOVERNANCE.md`, `SECURITY.md`, and `CITATION.cff` files for GitHub
+- Added `CLAUDE.md`, which gives guidance to Claude Code AI
+- Added AI disclosure section to `.github/PULL_REQUEST_TEMPLATE.md`
+- Added `.github/dependabot.yml` to open monthly version-update PRs for GitHub Actions against `main`
+
+### Changed
+- Updated `.release/changeVersionNumbers.sh` to update version number and date in `CMakeLists.txt`, `CHANGELOG.md`, `CITATION.cff`, `docs/source/conf.py` only in this repo
+- Updated `.release/changeVersionNumbers.sh` to exit with an error if the `CITATION.cff` edits did not land
+- Renormalized `docs/make.bat` to LF in the repository (still checked out with CRLF, per `.gitattributes`)
+- Added read-only `permissions` blocks to the `gcclassic-compile-tests.yml` and `cloud-benchmarking-workflow.yml` GitHub Actions
+- Pinned `gcclassic-compile-tests.yml` to `ubuntu-24.04`, removed GCC 10 and 11 from the build matrix, and set `fail-fast: false`
+- Updated GEOS-Chem submodule to 14.8.1
+- Updated HEMCO submodule to 3.13.1
+- Updated Cloud-J submodule to 35b5425
+- Updated geos-chem-shared-docs submodule to f0a04b1
+
+### Fixed
+- Fixed the submodule changelog paths listed at the top of `CHANGELOG.md` (`src/GEOS-Chem` was listed as `src/geos-chem`) and added the missing `src/HETP/CHANGELOG.md`
+- Fixed `src/CMakeLists.txt` so that the KPP-Standalone executable is only installed when `KPPSA` is on
 
 ## [14.8.0] - 2026-09-15
 ### Added
