@@ -113,9 +113,10 @@ foreach(INSTALL_PATH ${COMBINED_INSTALL_DIRS})
 
       # Only install KPP standalone for fullchem/custom mechanisms.
       # See: htps://github.com/geoschem/GCClassic/issues/78
-      if("${MECH}" STREQUAL fullchem OR "${MECH}" STREQUAL custom)
-	install(TARGETS ${KPPSA_FILE_NAME} RUNTIME DESTINATION ${INSTALL_PATH})
+      if(KPPSA AND ("${MECH}" STREQUAL fullchem OR "${MECH}" STREQUAL custom))
+        install(TARGETS ${KPPSA_FILE_NAME} RUNTIME DESTINATION ${INSTALL_PATH})
       endif()
+
     endif()
 
 endforeach()

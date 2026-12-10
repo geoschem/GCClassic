@@ -218,9 +218,8 @@ default build options, unless you explicitly specify otherwise.
 RUNDIR
 ------
 
-Defines the path to the run directory.  This is the path where the
-:command:`make -j install` will copy the GEOS-Chem Classic executable
-upon successful compilation.
+Defines the path to where the :command:`make -j install` will copy the
+GEOS-Chem Classic executable upon successful compilation.
 
 In this example, our build directory is a subfolder of the run
 directory, so we can use :code:`-DRUNDIR=..`.  If your build directory
@@ -501,10 +500,16 @@ analytical inversions.
 
    .. code-block:: console
 
-      $ ./expand_carbon_eqn.py carbon.eqn.default 5
+      $ cd /path/to/GCClassic/src/GEOS-Chem/KPP/carbon
+      $ ./util/expand_carbon_eqn.py carbon.eqn.default 5 > carbon.eqn
+      $ cd ..
+      $ ./build_mechanism.sh carbon
 
    A pre-expanded 5-tracer mechanism is shipped as
-   :file:`KPP/carbon/carbon.eqn.jacobian.5`.
+   :file:`KPP/carbon/carbon.eqn.jacobian.5`.  To use it, copy it to
+   :file:`KPP/carbon/carbon.eqn` and then run
+   :file:`build_mechanism.sh` as shown above.  See
+   :ref:`kppguide-build-mechanism-sh` for more information.
 
 Accepted values are:
 
