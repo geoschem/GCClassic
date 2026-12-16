@@ -13,6 +13,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased] - TBD
 ### Changed
 - Changed `LUO_WETDEP` to `ON` by default (except for TOMAS, which dies upon compilation); Updated RTD docs accordingly
+- Bumped GitHub Actions `actions/checkout` to v7. `setup-python` to v7, and  `actions/stale` to v11
 
 ## [14.8.1] - 2026-12-03
 ### Added
