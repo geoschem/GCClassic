@@ -115,7 +115,7 @@ set(GEOSChem_Fortran_FLAGS_DEBUG_GNU
     CACHE STRING "GEOSChem compiler flags for build type Debug with GNU compilers"
 )
 
-set(GEOSChem_SUPPORTED_COMPILER_IDS "Intel" "GNU")
+set(GEOSChem_SUPPORTED_COMPILER_IDS "Intel" "IntelLLVM" "GNU")
 if(NOT CMAKE_Fortran_COMPILER_ID IN_LIST GEOSChem_SUPPORTED_COMPILER_IDS)
    message(FATAL_ERROR "GEOSChem does not support ${CMAKE_Fortran_COMPILER_ID} compilers")
 endif()
@@ -125,7 +125,7 @@ endif()
 #---------------------------------------------------------------------
 target_compile_options(GEOSChemBuildProperties
    INTERFACE
-   $<$<STREQUAL:${CMAKE_Fortran_COMPILER_ID},Intel>:
+   $<$<OR:$<STREQUAL:${CMAKE_Fortran_COMPILER_ID},Intel>,$<STREQUAL:${CMAKE_Fortran_COMPILER_ID},IntelLLVM>>:
       ${GEOSChem_Fortran_FLAGS_Intel}
       $<$<CONFIG:Debug>:${GEOSChem_Fortran_FLAGS_DEBUG_Intel}>
       $<$<CONFIG:RelWithDebInfo>:${GEOSChem_Fortran_FLAGS_RELWITHDEBINFO_Intel}>
