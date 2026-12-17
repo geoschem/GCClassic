@@ -11,6 +11,10 @@ Changelog](https://keepachangelog.com/en/1.0.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased] - TBD
+=======
+### Added
+- Added support for Intel LLVM-based Fortran compiler (ifx)
+
 ### Changed
 - Changed `LUO_WETDEP` to `ON` by default (except for TOMAS, which dies upon compilation); Updated RTD docs accordingly
 - Bumped GitHub Actions `actions/checkout` to v7. `setup-python` to v7, and  `actions/stale` to v11
